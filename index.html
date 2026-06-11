@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker Pro</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <header class="app-header">
+    <nav class="nav">
+      <div>
+        <p class="eyebrow">Money Manager</p>
+        <h1>Expense Tracker Pro</h1>
+      </div>
+      <div class="nav-actions">
+        <button id="sampleButton" class="ghost-btn" type="button">Load Sample</button>
+        <button id="themeToggle" class="ghost-btn" type="button">Dark Mode</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-panel">
+      <div>
+        <p class="eyebrow">Financial Overview</p>
+        <h2>Track income, expenses, and monthly cash flow.</h2>
+        <p class="hero-text">
+          A professional personal finance dashboard built with HTML, CSS, and JavaScript.
+          Data is saved automatically in your browser.
+        </p>
+      </div>
+      <div class="hero-balance">
+        <span>Current Balance</span>
+        <strong id="balanceAmount">Rp0</strong>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card income-card">
+        <span>Total Income</span>
+        <strong id="incomeAmount">Rp0</strong>
+      </article>
+      <article class="stat-card expense-card">
+        <span>Total Expenses</span>
+        <strong id="expenseAmount">Rp0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Transactions</span>
+        <strong id="transactionCount">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Savings Rate</span>
+        <strong id="savingsRate">0%</strong>
+      </article>
+    </section>
+
+    <section class="layout-grid">
+      <aside class="panel form-panel">
+        <h2 id="formTitle">Add Transaction</h2>
+        <form id="transactionForm">
+          <label>
+            Transaction Type
+            <select id="type" required>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </label>
+
+          <label>
+            Title
+            <input type="text" id="title" placeholder="Example: Salary, Food, Transport" required />
+          </label>
+
+          <label>
+            Amount
+            <input type="number" id="amount" placeholder="Example: 150000" min="1" required />
+          </label>
+
+          <label>
+            Category
+            <select id="category" required>
+              <option value="Salary">Salary</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option>
+              <option value="Health">Health</option>
+              <option value="Education">Education</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <label>
+            Date
+            <input type="date" id="date" required />
+          </label>
+
+          <label>
+            Notes
+            <textarea id="notes" placeholder="Optional notes"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" id="saveButton">Save Transaction</button>
+            <button type="button" id="cancelEditButton" class="ghost-btn hidden">Cancel</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="panel chart-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Monthly Chart</p>
+            <h2>Income vs Expenses</h2>
+          </div>
+          <select id="monthFilter" aria-label="Filter by month">
+            <option value="all">All Months</option>
+          </select>
+        </div>
+        <div class="chart" id="barChart"></div>
+        <div class="summary-box">
+          <div>
+            <span>Highest Expense Category</span>
+            <strong id="topCategory">-</strong>
+          </div>
+          <div>
+            <span>Average Expense</span>
+            <strong id="averageExpense">Rp0</strong>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel transactions-panel">
+      <div class="panel-header toolbar">
+        <div>
+          <p class="eyebrow">Transaction List</p>
+          <h2>Manage Transactions</h2>
+        </div>
+        <div class="toolbar-actions">
+          <input type="search" id="searchInput" placeholder="Search title, category, notes..." />
+          <select id="typeFilter" aria-label="Filter by type">
+            <option value="all">All Types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <button id="exportButton" class="ghost-btn" type="button">Export CSV</button>
+          <button id="clearButton" class="danger-btn" type="button">Clear All</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Notes</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="transactionTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Expense Tracker Pro. Built with HTML, CSS, JavaScript, and localStorage.</p>
+  </footer>
+
+  <script src="script.js?v=1"></script>
+</body>
+</html>
